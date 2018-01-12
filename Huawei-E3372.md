@@ -7,3 +7,23 @@ It will take around 5 seconds until it shows up when you type `lsusb`.
     Bus 001 Device 006: ID 12d1:1f01 Huawei Technologies Co., Ltd.
     Bus 001 Device 007: ...
     Bus 001 Device 008: ...
+
+Install usb-modeswitch package.
+
+    root@DietPi˜# apt install usb-modeswitch
+
+Change ID:
+
+    root@DietPi˜# sudo usb_modeswitch -J -v 12d1 -p 1f01 -c /etc/usb_modeswitch.conf 
+
+No you will see:
+
+    root@DietPi˜# lsusb
+    Bus 001 Device 004: ...
+    Bus 001 Device 005: ...
+    Bus 001 Device 006: ID 12d1:14dc Huawei Technologies Co., Ltd.
+    Bus 001 Device 007: ...
+    Bus 001 Device 008: ...
+
+
+[http://sk3gy.se/index.php/teknik/raspberry-pi-med-4g-uppkoppling](http://sk3gy.se/index.php/teknik/raspberry-pi-med-4g-uppkoppling)
