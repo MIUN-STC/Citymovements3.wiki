@@ -16,6 +16,12 @@ Change ID:
 
     root@DietPi˜# sudo usb_modeswitch -J -v 12d1 -p 1f01 -c /etc/usb_modeswitch.conf 
 
+[http://www.draisberghof.de/usb_modeswitch/parameter_reference.txt](http://www.draisberghof.de/usb_modeswitch/parameter_reference.txt)
+> * HuaweiNewMode <0/1>      -J<br/>
+> The standard for many newer Huawei devices. Sends a specific bulk message,
+> but different target layouts may be reached with variants of that
+> message; use MessageContent for these
+
 No you will see:
 
     root@DietPi˜# lsusb
