@@ -1,5 +1,5 @@
 Connect the Huawei E3372 to Raspberry PI 3.
-It will take around 5 seconds until it shows up when you type `lsusb`.
+It will take around 5 seconds until it shows up from `lsusb`.
 
     root@DietPi˜# lsusb
     Bus 001 Device 004: ...
@@ -22,7 +22,7 @@ Change ID:
 > but different target layouts may be reached with variants of that
 > message; use MessageContent for these
 
-No you will see:
+The device should have following id:
 
     root@DietPi˜# lsusb
     Bus 001 Device 004: ...
