@@ -10,3 +10,8 @@
 ```
 tail -f /var/log/mosquitto/mosquitto.log
 ```
+
+# Test publish
+```
+mosquitto_pub -t 'my_topic' -m 'Hello World!' -u 'Username' -P 'Password' -p Port_Number
+```
