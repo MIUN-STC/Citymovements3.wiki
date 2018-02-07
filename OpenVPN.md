@@ -10,7 +10,14 @@ Comment this line:
 ```
 
 
-# Print OpenVPN log realtime
+# Live OpenVPN log
 ```bash
 tail -f /var/log/openvpn.log
+```
+
+
+# Starting or stopping OpenVPN
+```
+/etc/init.d/openvpn start
+/etc/init.d/openvpn stop
 ```
