@@ -11,7 +11,8 @@
 tail -f /var/log/mosquitto/mosquitto.log
 ```
 
-# Test publish
+# Test publish, subscibe
 ```
-mosquitto_pub -t 'my_topic' -m 'Hello World!' -u 'Username' -P 'Password' -p Port_Number
+mosquitto_pub -u 'Username' -P 'Password' -p Port_Number -t 'my_topic' -m 'Hello World!'
+mosquitto_sub -u 'Username' -P 'Password' -p Port_Number -t 'my_topic'
 ```
