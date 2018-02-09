@@ -1,3 +1,8 @@
+# Install
+```
+sudo apt-get install libmosquitto-dev
+```
+
 # Status, Start, Stop
 ```
 /etc/init.d/mosquitto status
