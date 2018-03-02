@@ -9,7 +9,7 @@ Let trackers have a random coordinate and uniq id.
 3. Set the tracker position at targets position.
 
 The problem with that is that multiple targets can pull the same tracker.
-So a tracker needs a taken or not taken flag.
+So a tracker needs a taken or not taken flag. In this case the variable `Persistence` is saying taken when `Persistence > 0` and not taken when `Persistence = 0`.
 
 ```c++
 
