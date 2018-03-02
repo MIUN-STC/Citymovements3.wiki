@@ -12,10 +12,20 @@ The problem with that is that multiple targets can pull the same tracker.
 So a tracker needs a taken or not taken flag.
 
 ```c++
+
+struct CM_Tracker
+{
+	cv::Point2f P;
+	cv::Point2f D;
+	int Duration;
+	int Persistence;
+	int Id;
+};
+
 void Persistent_Tracker 
 (
 	std::vector<cv::KeyPoint>& Targets,
-	std::vector<cv::KeyPoint>& Trackers,
+	std::vector<CM_Tracker>& Trackers,
 	float Proximity = 10.0f,
 	int Persistence = 100
 )
@@ -30,14 +40,11 @@ void Persistent_Tracker
 		//exchange information.
 		for (size_t J = 0; J < Trackers.size (); J = J + 1)
 		{
-			Distance = cv::norm (Trackers [J].pt - Targets [I].pt);
+			Distance = cv::norm (Trackers [J].P - Targets [I].pt);
 			
 			//It is very important to update used trackers also.
 			//If the tracker is being used then only track the target in proximity.
-			if ((Trackers [J].octave > 0) && (Distance > Proximity)) {continue;};
-			
-			//The tracker is not used or
-			//The tracker is used and within proximity.
+			if ((Trackers [J].Persistence > 0) && (Distance > Proximity)) {continue;};
 			if (Distance < Distance_Min)
 			{
 				Distance_Min = Distance;
@@ -46,12 +53,10 @@ void Persistent_Tracker
 		}
 		if (Index_Min == -1) {continue;};
 		
-		//Exchange information.
-		Targets [I].class_id = Trackers [Index_Min].class_id;
-		Trackers [Index_Min].pt = Targets [I].pt;
-		
-		//Set the tracker tolerance (octave)
-		Trackers [Index_Min].octave = Persistence;
+		Trackers [Index_Min].D = Trackers [Index_Min].P - Targets [I].pt;
+		Trackers [Index_Min].P = Targets [I].pt;
+		Trackers [Index_Min].Persistence = Persistence;
+		Trackers [Index_Min].Duration += 1;
 	}
 
 
@@ -59,10 +64,7 @@ void Persistent_Tracker
 	//release it self to tracke other targets.
 	for (size_t I = 0; I < Trackers.size (); I = I + 1)
 	{
-		if (Trackers [I].octave > 0) 
-		{
-			Trackers [I].octave -= 1;
-		};
+		if (Trackers [I].Persistence > 0) {Trackers [I].Persistence -= 1;};
 	}
 }
 
