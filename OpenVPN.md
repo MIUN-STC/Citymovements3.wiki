@@ -21,3 +21,20 @@ tail -f /var/log/openvpn.log
 /etc/init.d/openvpn start
 /etc/init.d/openvpn stop
 ```
+
+# Automatically set password on `.ovpn` files
+```
+...
+askpass /path/to/password_file.txt
+<ca>
+-----BEGIN CERTIFICATE-----
+...
+```
+
+# Automatically connect to VPN after boot
+### Edit file `/etc/RC.local`
+```
+...
+sudo openvpn /path/to/ca.ovpn
+exit 0
+``` 
