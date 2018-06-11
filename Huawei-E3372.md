@@ -33,3 +33,7 @@ The device should have following id:
 
 
 [http://sk3gy.se/index.php/teknik/raspberry-pi-med-4g-uppkoppling](http://sk3gy.se/index.php/teknik/raspberry-pi-med-4g-uppkoppling)
+
+### APN settings
+`http://192.168.8.1/html/profilesmgr.html`
+`internet.ts.m2m`
